@@ -1,0 +1,483 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>HOME RUN DERBY</title>
+    <link rel="icon" type="image/x-icon" href="assets/favicon.ico" />
+    <!-- Font Awesome icons (free version)-->
+    <script src="https://use.fontawesome.com/releases/v6.3.0/js/all.js" crossorigin="anonymous"></script>
+    <!-- Google fonts-->
+    <link href="https://fonts.googleapis.com/css?family=Lora:400,700,400italic,700italic" rel="stylesheet" type="text/css" />
+    <link href="https://fonts.googleapis.com/css?family=Open+Sans:300italic,400italic,600italic,700italic,800italic,400,300,600,700,800" rel="stylesheet" type="text/css" />
+    <!-- Core theme CSS (includes Bootstrap)-->
+    <link href="css/styles.css" rel="stylesheet" />
+    <style>
+        /* Define cell size here for consistency */
+        :root {
+            --grid-cell-size: 25px; /* Fixed size for each cell to fit emojis */
+        }
+
+        /* 1. WEBSITE BACKGROUND */
+        body {
+            background-color: #000000; /* BLACK WEBSITE BACKGROUND */
+            margin: 0;
+            padding: 0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            font-family: 'ARIAL', SANS-SERIF;
+            color: #ffffff;
+            touch-action: manipulation;
+        }
+
+        /* 2. GAME GRID CONTAINER */
+        #game-container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            max-width: 95vw;
+            max-height: 95vh;
+            padding: 10px;
+        }
+
+        /* 3. GAME BOARD */
+        #game-board {
+            display: grid;
+            border: 4px solid #ffffff;
+            background-color: #e0e0e0; /* LIGHT GRAY BACKGROUND FOR THE GRID */
+            box-shadow: 0 0 20px rgba(255, 255, 255, 0.2);
+            /* SET BOARD SIZE BASED ON FIXED CELL SIZE (20 CELLS * 25PX = 500PX) */
+            width: calc(var(--grid-cell-size) * 20); 
+            height: calc(var(--grid-cell-size) * 20);
+        }
+
+        /* 4. GRID CELLS */
+        .cell {
+            width: var(--grid-cell-size);
+            height: var(--grid-cell-size);
+            
+            box-sizing: border-box;
+            border: 0.5px solid rgba(0, 0, 0, 0.05);
+            /* CRUCIAL FOR EMOJIS: CENTER THEM WITHIN THE CELL */
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.6em; /* ENSURE EMOJI IS VISIBLE INSIDE 25PX CELL */
+        }
+
+        /* 5. SCORE AND HIGH SCORE BOXES */
+        #score-boxes {
+            display: flex;
+            justify-content: space-between;
+            width: calc(var(--grid-cell-size) * 20); /* MATCH BOARD WIDTH */
+            margin-top: 10px;
+            font-weight: bold;
+            font-size: 1.2em;
+        }
+
+        #score-display, #high-score-box {
+            padding: 5px 10px;
+            color: #ffffff;
+        }
+
+        #high-score-box {
+            text-align: right;
+            color: #ffd700; /* GOLD COLOR FOR HIGH SCORE */
+        }
+
+        /* 6. GAME OVER POPUP */
+        #game-over-popup {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.85);
+            display: none;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            z-index: 100;
+        }
+
+        .popup-content {
+            background-color: #333333;
+            color: #ffffff;
+            padding: 30px 40px;
+            border-radius: 10px;
+            text-align: center;
+            box-shadow: 0 0 30px rgba(255, 255, 255, 0.5);
+        }
+
+        .popup-content h2 {
+            color: #ffaa00;
+            margin-top: 0;
+            font-size: 2em;
+        }
+
+        /* 7. PLAY AGAIN BUTTON */
+        #play-again-btn {
+            padding: 10px 20px;
+            font-size: 1.2em;
+            margin-top: 20px;
+            cursor: pointer;
+            background-color: #66bb6a;
+            color: #000000;
+            border: none;
+            border-radius: 5px;
+            transition: background-color 0.2s;
+        }
+        
+        #play-again-btn:hover {
+            background-color: #81c784;
+        }
+
+        /* 8. MOBILE CONTROLS */
+        #mobile-controls {
+            display: none;
+            margin-top: 20px;
+            width: 80%;
+            max-width: 300px;
+        }
+
+        .control-row {
+            display: flex;
+            justify-content: center;
+        }
+
+        .control-btn {
+            background-color: #222222;
+            color: #ffffff;
+            padding: 15px;
+            margin: 5px;
+            border: 2px solid #555555;
+            border-radius: 8px;
+            font-size: 1.5em;
+            cursor: pointer;
+            user-select: none;
+            flex: 1;
+            text-align: center;
+        }
+
+        /* ONLY SHOW MOBILE CONTROLS ON SMALL SCREENS (PORTRAIT) */
+        @media (max-width: 600px) {
+            #mobile-controls {
+                display: block;
+            }
+        }
+
+    </style>
+</head>
+<body>
+
+    <nav class="navbar" style="position: absolute; top: 10px; right: 10px; background: none; z-index: 101;">
+        <div class="container-fluid">
+            <a class="navbar-brand text-white" href="index.html">Home Base</a>
+        </div>
+    </nav>
+
+    <div id="game-container">
+        <h1>⚾️ HOME RUN DERBY ⚾️</h1>
+
+        <div id="game-board">
+            </div>
+
+        <div id="score-boxes">
+            <div id="score-display">
+                HOME RUNS: <span id="bunny-count">1</span>
+            </div>
+            <div id="high-score-box">
+                HIGH SCORE: <span id="high-score">0</span>
+            </div>
+        </div>
+
+        <div id="mobile-controls">
+            <div class="control-row">
+                <div class="control-btn" data-direction="up">⬆️</div>
+            </div>
+            <div class="control-row">
+                <div class="control-btn" data-direction="left">⬅️</div>
+                <div class="control-btn" data-direction="right">➡️</div>
+            </div>
+            <div class="control-row">
+                <div class="control-btn" data-direction="down">⬇️</div>
+            </div>
+        </div>
+    </div>
+
+    <div id="game-over-popup">
+        <div class="popup-content">
+            <h2 id="popup-message">GAME OVER</h2>
+            <p>HOME RUNS: <span id="final-bunny-count">1</span></p>
+            <p id="new-high-score-message" style="color: #ffd700;"></p>
+            <button id="play-again-btn" onclick="initGame()">PLAY AGAIN</button>
+        </div>
+    </div>
+
+    <script>
+        // --- JAVASCRIPT GAME LOGIC ---
+
+        const GRID_SIZE = 20; 
+        const INITIAL_GAME_SPEED = 150; // SLOWER START
+        const SPEED_INCREASE_AMOUNT = 5; // SPEED INCREASES BY 5MS PER PEANUT
+        const MIN_GAME_SPEED = 50; // MAX SPEED LIMIT
+
+        const BOARD = document.getElementById('game-board');
+        const SCORE_DISPLAY = document.getElementById('bunny-count');
+        const HIGH_SCORE_DISPLAY = document.getElementById('high-score');
+        const POPUP = document.getElementById('game-over-popup');
+        const FINAL_SCORE = document.getElementById('final-bunny-count');
+        const NEW_HIGH_SCORE_MESSAGE = document.getElementById('new-high-score-message');
+
+        // EMOJI CONSTANTS (UPDATED)
+        const BALL_EMOJI = '⚾️';
+        const PEANUT_EMOJI = '🥜';
+        
+        let ball = [{x: Math.floor(GRID_SIZE / 2), y: Math.floor(GRID_SIZE / 2)}]; // "SNAKE" is now the baseball
+        let direction = {x: 1, y: 0};
+        let peanut = {}; // "CARROT" is now the peanut
+        let gameLoop;
+        let isDead = false;
+        let waitingForInput = false;
+        let currentSpeed = INITIAL_GAME_SPEED; // TRACK CURRENT SPEED
+
+        // --- CORE FUNCTIONS ---
+
+        function getHighScore() {
+            // LOAD HIGH SCORE FROM LOCAL STORAGE
+            // Using a new key for the new game theme
+            return parseInt(localStorage.getItem('baseballHighScore') || '0'); 
+        }
+
+        function setHighScore(score) {
+            localStorage.setItem('baseballHighScore', score);
+            HIGH_SCORE_DISPLAY.textContent = score;
+        }
+
+        function initGame() {
+            // RESET STATE
+            ball = [{x: Math.floor(GRID_SIZE / 2), y: Math.floor(GRID_SIZE / 2)}];
+            direction = {x: 1, y: 0};
+            isDead = false;
+            waitingForInput = false;
+            currentSpeed = INITIAL_GAME_SPEED; // RESET SPEED
+            
+            clearInterval(gameLoop);
+            POPUP.style.display = 'none';
+            NEW_HIGH_SCORE_MESSAGE.textContent = '';
+
+            // 1. INITIALIZE GRID
+            drawBoard();
+            
+            // 2. INITIAL PEANUT
+            spawnPeanut();
+
+            // 3. START GAME LOOP
+            gameLoop = setInterval(moveBall, currentSpeed);
+            updateScore();
+            HIGH_SCORE_DISPLAY.textContent = getHighScore(); // DISPLAY HIGH SCORE
+        }
+
+        function drawBoard() {
+            BOARD.innerHTML = '';
+            BOARD.style.gridTemplateColumns = `repeat(${GRID_SIZE}, 1fr)`;
+
+            const rootStyle = getComputedStyle(document.documentElement);
+            const cellSize = parseInt(rootStyle.getPropertyValue('--grid-cell-size').replace('px', ''));
+
+            // FALLBACK FOR RESPONSIVENESS IF FIXED SIZE IS TOO LARGE
+            const totalBoardWidth = cellSize * GRID_SIZE;
+            if (totalBoardWidth > window.innerWidth * 0.9) {
+                const responsiveCellSize = Math.floor((window.innerWidth * 0.9) / GRID_SIZE);
+                BOARD.style.width = `${responsiveCellSize * GRID_SIZE}px`;
+                BOARD.style.height = `${responsiveCellSize * GRID_SIZE}px`;
+            }
+            
+            for (let y = 0; y < GRID_SIZE; y++) {
+                for (let x = 0; x < GRID_SIZE; x++) {
+                    const cell = document.createElement('div');
+                    cell.classList.add('cell');
+                    cell.setAttribute('data-x', x);
+                    cell.setAttribute('data-y', y);
+                    BOARD.appendChild(cell);
+                }
+            }
+        }
+        
+        function getCell(x, y) {
+            return document.querySelector(`.cell[data-x="${x}"][data-y="${y}"]`);
+        }
+
+        function updateScore() {
+            SCORE_DISPLAY.textContent = ball.length;
+        }
+
+        function spawnPeanut() {
+            let newPeanutPos;
+            do {
+                newPeanutPos = {
+                    x: Math.floor(Math.random() * GRID_SIZE),
+                    y: Math.floor(Math.random() * GRID_SIZE)
+                };
+            } while (isOccupied(newPeanutPos.x, newPeanutPos.y));
+
+            peanut = newPeanutPos;
+        }
+
+        function isOccupied(x, y) {
+            // Check if the cell is part of the ball/line body
+            return ball.some(segment => segment.x === x && segment.y === y);
+        }
+
+        function drawGame() {
+            document.querySelectorAll('.cell').forEach(cell => cell.textContent = '');
+
+            // DRAW BASEBALL LINE
+            ball.forEach(segment => {
+                const cell = getCell(segment.x, segment.y);
+                if (cell) cell.textContent = BALL_EMOJI;
+            });
+
+            // DRAW PEANUT
+            const peanutCell = getCell(peanut.x, peanut.y);
+            if (peanutCell) peanutCell.textContent = PEANUT_EMOJI;
+        }
+
+        function accelerate() {
+            currentSpeed = Math.max(MIN_GAME_SPEED, currentSpeed - SPEED_INCREASE_AMOUNT);
+            clearInterval(gameLoop);
+            gameLoop = setInterval(moveBall, currentSpeed);
+        }
+
+        function moveBall() {
+            if (isDead) return;
+            waitingForInput = false;
+
+            const head = ball[0];
+            const newHead = {
+                x: head.x + direction.x,
+                y: head.y + direction.y
+            };
+
+            // CHECK FOR GAME OVER (WALL OR SELF COLLISION)
+            if (
+                newHead.x < 0 || newHead.x >= GRID_SIZE || 
+                newHead.y < 0 || newHead.y >= GRID_SIZE || 
+                checkSelfCollision(newHead.x, newHead.y)    
+            ) {
+                gameOver();
+                return;
+            }
+
+            // MOVE THE BALL
+            ball.unshift(newHead);
+
+            // CHECK FOR PEANUT COLLECTION
+            if (newHead.x === peanut.x && newHead.y === peanut.y) {
+                spawnPeanut(); 
+                accelerate(); // INCREASE SPEED!
+            } else {
+                // NO PEANUT, REMOVE TAIL (NORMAL MOVEMENT)
+                ball.pop();
+            }
+
+            // REDRAW GAME
+            drawGame();
+            updateScore();
+        }
+
+        function checkSelfCollision(x, y) {
+            return ball.slice(0, ball.length - 1).some(segment => segment.x === x && segment.y === y);
+        }
+
+        function gameOver() {
+            isDead = true;
+            clearInterval(gameLoop);
+
+            const finalScore = ball.length;
+            const highScore = getHighScore();
+
+            // UPDATE HIGH SCORE
+            if (finalScore > highScore) {
+                setHighScore(finalScore);
+                NEW_HIGH_SCORE_MESSAGE.textContent = "NEW HIGH SCORE!";
+            } else {
+                NEW_HIGH_SCORE_MESSAGE.textContent = "";
+            }
+
+            // DISPLAY POP-UP
+            FINAL_SCORE.textContent = finalScore;
+            POPUP.style.display = 'flex';
+        }
+        
+        // --- INPUT HANDLERS ---
+
+        function changeDirection(newX, newY) {
+            if (isDead || waitingForInput) return;
+            
+            const isOppositeX = direction.x === -newX && newX !== 0;
+            const isOppositeY = direction.y === -newY && newY !== 0;
+
+            if (!isOppositeX && !isOppositeY) {
+                direction = {x: newX, y: newY};
+                waitingForInput = true;
+            }
+        }
+
+        // KEYBOARD INPUT
+        document.addEventListener('keydown', (e) => {
+            switch (e.key) {
+                case 'ArrowUp':
+                case 'w':
+                    changeDirection(0, -1);
+                    break;
+                case 'ArrowDown':
+                case 's':
+                    changeDirection(0, 1);
+                    break;
+                case 'ArrowLeft':
+                case 'a':
+                    changeDirection(-1, 0);
+                    break;
+                case 'ArrowRight':
+                case 'd':
+                    changeDirection(1, 0);
+                    break;
+            }
+        });
+
+        // MOBILE BUTTON INPUT
+        document.getElementById('mobile-controls').addEventListener('click', (e) => {
+            const btn = e.target.closest('.control-btn');
+            if (!btn) return;
+            const dir = btn.getAttribute('data-direction');
+
+            switch (dir) {
+                case 'up':
+                    changeDirection(0, -1);
+                    break;
+                case 'down':
+                    changeDirection(0, 1);
+                    break;
+                case 'left':
+                    changeDirection(-1, 0);
+                    break;
+                case 'right':
+                    changeDirection(1, 0);
+                    break;
+            }
+        });
+        
+        // --- INITIALIZATION ---
+        window.addEventListener('load', initGame);
+        window.addEventListener('resize', drawBoard);
+    </script>
+    <!-- Bootstrap core JS-->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/js/bootstrap.bundle.min.js"></script>
+    <!-- Core theme JS-->
+    <script src="js/scripts.js"></script>
+</body>
+</html>

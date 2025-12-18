@@ -1,0 +1,81 @@
+body{
+    font-family: Georgia, 'Times New Roman', Times, serif;
+    text-align: center;
+    font-size: 100px;
+    background-color: rgb(206, 236, 255);
+    color: rgb(5, 19, 121);
+}
+h1{
+    font-family: Georgia, 'Times New Roman', Times, serif;
+    font-size: 30px ;
+    color: rgb(5, 19, 121);
+    font-weight: bold;
+    text-transform: uppercase;
+}
+h2, h3{
+    font-family: Georgia, 'Times New Roman', Times, serif;
+    font-size: 25px;
+    align-items: center;
+    font-weight: bold;
+h3{
+    margin-left: 500px;
+}
+}
+h5, h6, p{
+    font-family: Georgia, 'Times New Roman', Times, serif;
+    font-size: 25px;
+}
+h4{
+    font-family: 'Courier New', Courier, monospace;
+    font-weight: bold;
+}
+a{
+    font-family: Georgia, 'Times New Roman', Times, serif;
+}
+.Gfont{
+    font-family: Georgia, 'Times New Roman', Times, serif !important;
+}
+
+/* Center list markers and text */
+ul, ol {
+    list-style-position: inside;
+    text-align: center;
+}
+
+/* Center Tableau embed */
+.tableauPlaceholder {
+    display: block;
+    margin: 0 auto;
+    width: 800px;
+}
+
+/* Navigation link colors */
+.navbar .nav-link {
+    color: rgb(5, 19, 121) !important;
+}
+.navbar-brand {
+    color: rgb(5, 19, 121) !important;
+}
+ol{
+    font-size: large;
+    font-family: 'Courier New', Courier, monospace, sans-serif;
+    color: rgb(5, 19, 121);
+
+}
+ul{
+    font-size: medium;
+    font-family: 'courier New', Courier, monospace, sans-serif;
+    color: rgb(5, 19, 121);
+}
+title{
+        color: rgb(5, 19, 121);
+        font-family: 'Courier New', Courier, monospace, sans-serif;
+
+}
+a{
+    font-size: 50px;
+    font-family: 'Courier New', Courier, monospace, sans-serif;
+    color: rgb(5, 19, 121);
+    text-transform: uppercase;
+    text-decoration: underline;
+}
